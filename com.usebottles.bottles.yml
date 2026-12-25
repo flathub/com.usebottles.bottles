@@ -1,8 +1,6 @@
 id: com.usebottles.bottles
 sdk: org.gnome.Sdk
 runtime: org.gnome.Platform
-base: org.winehq.Wine
-base-version: stable-25.08
 runtime-version: '50'
 x-gl-version: &gl-version '1.4'
 x-gl-versions: &gl-versions 25.08;25.08-extra;1.4
@@ -29,10 +27,7 @@ finish-args:
 
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.golang
-
-inherit-extensions:
-  - org.winehq.Wine.gecko
-  - org.winehq.Wine.mono
+  - org.freedesktop.Sdk.Extension.mingw-w64
 
 add-extensions:
   org.freedesktop.Platform.Compat.i386:
@@ -137,6 +132,10 @@ cleanup-commands:
   - mkdir -p /app/lib/i386-linux-gnu/codecs-extra
 
 modules:
+  # Wine modules
+  # ----------------------------------------------------------------------------
+  - com.usebottles.bottles.wine-deps.yaml
+
   # Eagle modules
   - name: yara
     buildsystem: autotools
@@ -313,6 +312,8 @@ modules:
               stable-only: true
 
   - name: runtime
+    only-arches:
+      - x86_64
     buildsystem: simple
     build-commands:
       - mkdir -p /app/etc/runtime
@@ -330,6 +331,8 @@ modules:
             + $version + "/runtime-" + $version + ".tar.gz"'
 
   - name: bundle-setup
+    only-arches:
+      - x86_64
     buildsystem: simple
     build-commands:
       - install -Dm644 ld.so.conf -t /app/etc
