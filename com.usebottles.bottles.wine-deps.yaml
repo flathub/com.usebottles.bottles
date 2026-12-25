@@ -7,6 +7,9 @@ modules:
   sources:
   - type: archive
     url: https://www.cabextract.org.uk/cabextract-1.12.tar.gz
+    mirror-urls:
+    - https://distfiles.macports.org/cabextract/cabextract-1.12.tar.gz
+    - https://ftp.openbsd.org/pub/OpenBSD/distfiles/cabextract-1.12.tar.gz
     sha256: 8f39ad5f9c076b9c62c67dea4f8649e75dcc16899a2d8122ca32ba68262cb713
     x-checker-data:
       type: anitya
