@@ -4,8 +4,8 @@ buildsystem: meson
 sources:
   - type: git
     url: https://github.com/bottlesdevs/Bottles
-    tag: '67.12'
-    commit: 7a90a6c6c7454fcd32e3b25c2cdcc8238b8dca10
+    tag: '67.13'
+    commit: 0cece97fa0ee5f4343f6c06ab451b9e3a09daa66
     x-checker-data:
       type: git
       is-main-source: true
